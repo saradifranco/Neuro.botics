@@ -1,105 +1,17 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neurobotica home</title>
+<title>Neuro.botics</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
-<style>
-/* Layout idea: three landscape pages side by side (Home, Content, About). Each page scrolls vertically on its own. Home opens on a full-screen hero (huge wordmark, tags that fall from the cursor) and continues downwards into a summary. */
-:root{
-  --paper:#FFFFFF;
-  --ink:#0A0A0F;
-  --soft:rgba(10,10,15,0.7);
-  --rule:rgba(10,10,15,0.22);
-  --cobalt:#1F23B5;
-  --peri:#7D88E6;
-  --magenta:#A3198F;
-  --lime:#E3F55B;
-  --lav:#CDBDEB;
-  --teal:#13A89E;
-  --display:'Archivo','Helvetica Neue',Arial,sans-serif;
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:var(--paper);color:var(--ink);font-family:var(--display);font-weight:500;-webkit-font-smoothing:antialiased;overflow:hidden}
-button{font:inherit;color:inherit}
-
-/* ---------- Frame ---------- */
-.frame{position:relative;container-type:inline-size;width:100%;height:max(560px,100svh);overflow:hidden;background:var(--paper)}
-.nav{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:16px 24px 8px;background:var(--paper);border-bottom:1px solid transparent;transition:border-color .2s;font-weight:700;font-size:clamp(15px,1.55cqw,22px);letter-spacing:-0.01em}
-.nav.line{border-bottom-color:var(--rule)}
-.nav button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;cursor:pointer;font-weight:700;letter-spacing:inherit}
-.nav button:hover{border-bottom-color:var(--soft)}
-.nav button[aria-current="page"]{border-bottom-color:var(--ink)}
-button:focus-visible,.scroller:focus-visible,.panel:focus-visible{outline:3px solid var(--cobalt);outline-offset:-3px;border-radius:4px}
-
-.scroller{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.scroller::-webkit-scrollbar{display:none}
-.panel{position:relative;flex:0 0 100%;min-width:0;height:100%;overflow-x:hidden;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
-
-/* ---------- Tags ---------- */
-.pill{position:absolute;left:0;top:0;white-space:nowrap;padding:0.32em 0.85em 0.38em;border-radius:999px;font-weight:600;font-size:clamp(13px,1.3cqw,20px);line-height:1.1;letter-spacing:-0.01em;will-change:transform;transform-origin:50% 50%;transition:opacity .9s ease}
-.c-cobalt,.c-magenta{color:#fff}
-.c-cobalt{background:var(--cobalt)}
-.c-magenta{background:var(--magenta)}
-.c-peri{background:var(--peri);color:var(--ink)}
-.c-lime{background:var(--lime);color:var(--ink)}
-.c-lav{background:var(--lav);color:var(--ink)}
-.c-teal{background:var(--teal);color:var(--ink)}
-
-/* ---------- Home: hero ---------- */
-.hero{position:relative;height:max(560px,100svh);overflow:hidden}
-.intro{position:absolute;z-index:3;top:clamp(76px,9cqw,128px);left:24px;max-width:26ch;display:flex;flex-direction:column;gap:10px}
-.intro strong{font-size:clamp(18px,2.1cqw,30px);line-height:1.15;font-weight:600;letter-spacing:-0.02em}
-.intro span{font-size:14px;line-height:1.4;color:var(--soft)}
-.mark{position:absolute;z-index:1;left:1.6cqw;bottom:-0.05em;margin:0;font-size:clamp(88px,15.5cqw,230px);line-height:0.8;font-weight:800;letter-spacing:-0.065em;padding-bottom:0.04em}
-.mark span{display:block}
-.pills{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-
-/* ---------- Home: summary below the hero ---------- */
-.below{max-width:1280px;margin:0 auto;padding:96px 24px 40px}
-.big{margin:0 0 28px;font-size:clamp(52px,10cqw,140px);line-height:0.9;font-weight:800;letter-spacing:-0.06em}
-.lede{margin:0 0 56px;max-width:22em;font-size:clamp(24px,3.2cqw,46px);line-height:1.12;font-weight:600;letter-spacing:-0.03em;text-wrap:balance}
-.sum-group{display:flex;flex-wrap:wrap;gap:20px 4cqw;padding:32px 0;border-top:3px solid var(--ink)}
-.sum-head{flex:0 1 28cqw;min-width:240px}
-.sum-list{flex:1 1 420px;min-width:0;display:flex;flex-direction:column}
-.sum-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:14px 0;border-top:1px solid var(--rule)}
-.sum-row:first-child{border-top:0;padding-top:0}
-.sum-row h3{flex:1 1 280px;min-width:0;margin:0;font-size:clamp(18px,1.9cqw,26px);line-height:1.15;letter-spacing:-0.025em;font-weight:700}
-.links{display:flex;flex-wrap:wrap;gap:12px 32px;padding:32px 0 0;border-top:3px solid var(--ink)}
-.go{background:none;border:0;border-bottom:2px solid var(--ink);padding:2px 0;font-size:clamp(17px,1.7cqw,24px);font-weight:700;letter-spacing:-0.02em;cursor:pointer}
-.go:hover{color:var(--cobalt);border-bottom-color:var(--cobalt)}
-.foot{margin-top:72px;padding:16px 0 12px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;font-weight:600;color:var(--soft)}
-
-/* ---------- Content and About ---------- */
-.cols{display:flex;flex-wrap:wrap;align-items:flex-start;gap:40px 4cqw;padding:96px 24px 48px}
-.col{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px}
-.gh{display:inline-block;align-self:flex-start;margin:0;padding:0.04em 0.42em 0.14em;border-radius:999px;font-size:clamp(26px,3.9cqw,56px);font-weight:800;letter-spacing:-0.05em;line-height:1.05}
-.blurb{margin:0;font-size:clamp(16px,1.5cqw,20px);line-height:1.4;max-width:34ch;letter-spacing:-0.01em}
-.list{display:flex;flex-direction:column}
-.list-title{margin:0 0 8px;font-size:15px;font-weight:700;letter-spacing:0.02em}
-.item{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 16px;padding:14px 0;border-top:2px solid var(--ink)}
-.item h3{flex:1 1 100%;margin:0;font-size:clamp(18px,1.75cqw,26px);line-height:1.12;letter-spacing:-0.025em;font-weight:700}
-.item p{flex:1 1 220px;min-width:0;margin:0;font-size:15px;line-height:1.45;color:var(--soft)}
-.tags{flex:0 0 auto;display:flex;gap:6px;flex-wrap:wrap}
-.tag{display:inline-block;padding:0.28em 0.8em 0.32em;border-radius:999px;font-size:13px;font-weight:600;line-height:1.1;color:var(--ink)}
-.tag.lvl{border:1.5px solid var(--ink)}
-.t-carousel{background:var(--lime)}
-.t-article{background:var(--lav)}
-.t-explainer{background:var(--peri)}
-.t-glossary{background:var(--teal)}
-.statement{margin:0;max-width:19em;font-size:clamp(28px,4.2cqw,60px);line-height:1.08;font-weight:600;letter-spacing:-0.035em;text-wrap:balance}
-.hl{border-radius:999px;padding:0 0.22em 0.06em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.about .col{flex:1 1 100%}
-
-@media (prefers-reduced-motion:reduce){.scroller,.panel{scroll-behavior:auto}}
-</style>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -111,7 +23,7 @@ button:focus-visible,.scroller:focus-visible,.panel:focus-visible{outline:3px so
     <button type="button">About</button>
   </nav>
 
-  <div class="scroller" id="scroller" role="region" aria-label="Neurobotica pages, scroll sideways">
+  <div class="scroller" id="scroller" role="region" aria-label="Neuro.botics pages, scroll sideways">
 
     <!-- 1. Home -->
     <section class="panel" id="home" aria-label="Home" tabindex="0">
@@ -119,20 +31,20 @@ button:focus-visible,.scroller:focus-visible,.panel:focus-visible{outline:3px so
       <div class="hero" id="hero">
         <div class="intro">
         </div>
-        <h1 class="mark" aria-label="Neurobotica"><span aria-hidden="true">neuro.</span><span aria-hidden="true">botics</span></h1>
+        <h1 class="mark" aria-label="Neuro.botics"><span aria-hidden="true">neuro.</span><span aria-hidden="true">botics</span></h1>
         <div class="pills" id="pills" aria-hidden="true"></div>
       </div>
 
       <div class="below">
         <h2 class="big">summary</h2>
-        <p class="lede">Notes on how the nervous system and machines talk to each other, from recording a signal to controlling a robot.</p>
+        <p class="lede">A page dedicated to bridging <span class="hl c-peri">robotics</span> and <span class="hl c-lime">neuroengineering</span> frontiers, explored with <span class="hl c-lav">curiosity</span> and in a <span class="hl c-teal">self-taught</span> way.</p>
 
         <div class="links">
           <button type="button" class="go" data-go="1">Read all content &rarr;</button>
           <button type="button" class="go" data-go="2">About the project &rarr;</button>
         </div>
 
-        <div class="foot"><span>neuro.botica &middot; 2026</span><span>Biorobotics and neuroengineering</span></div>
+        <div class="foot"><span>neuro.botics &middot; 2026</span><span>Robotics and neuroengineering</span></div>
       </div>
     </section>
 
@@ -140,25 +52,12 @@ button:focus-visible,.scroller:focus-visible,.panel:focus-visible{outline:3px so
     <section class="panel" id="content" aria-label="Content" tabindex="0">
       <div class="cols">
         <div class="col">
-          <h2 class="gh c-cobalt">neuroengineering</h2>
-          <p class="blurb">How signals from the nervous system are recorded, cleaned and interpreted.</p>
+          <h2 class="gh c-cobalt">content</h2>
+          <!-- To add a piece, copy the <article> below, change the link, title, line and tag.
+          Tag colours: t-carousel, t-article, t-explainer, t-glossary. -->
           <div class="list">
-            <article class="item"><h3>From scalp to command: how a BCI works</h3><p>Acquisition, filtering, decoding: the steps of a brain-computer interface, one at a time.</p><div class="tags"><span class="tag t-carousel">Carousel</span><span class="tag lvl">basic</span></div></article>
-            <article class="item"><h3>Dry EEG electrodes vs gel electrodes</h3><p>Impedance, noise, setup time: what you gain and what you lose when you go dry.</p><div class="tags"><span class="tag t-article">Article</span><span class="tag lvl">intermediate</span></div></article>
-            <article class="item"><h3>Adaptive deep brain stimulation</h3><p>How LFP signals can steer stimulation in real time instead of keeping it constant.</p><div class="tags"><span class="tag t-article">Article</span><span class="tag lvl">intermediate</span></div></article>
-            <article class="item"><h3>The shape of a signal: what is TDA</h3><p>Persistent homology applied to neural time series, with a step-by-step example.</p><div class="tags"><span class="tag t-explainer">Explainer</span><span class="tag lvl">advanced</span></div></article>
-            <article class="item"><h3>Non-invasive neuromodulation: TMS vs tDCS</h3><p>How they stimulate, what studies measure, and where the evidence is still thin.</p><div class="tags"><span class="tag t-article">Article</span><span class="tag lvl">intermediate</span></div></article>
-          </div>
-        </div>
-        <div class="col">
-          <h2 class="gh c-magenta">biorobotics</h2>
-          <p class="blurb">How machines work with the body, and next to it.</p>
-          <div class="list">
-            <article class="item"><h3>Inside a surgical robot console</h3><p>Teleoperation, motion scaling, tremor filtering: what happens between the hand and the instrument.</p><div class="tags"><span class="tag t-carousel">Carousel</span><span class="tag lvl">basic</span></div></article>
-            <article class="item"><h3>Force feedback in the operating room</h3><p>Why robotic surgery has historically offered little tactile feedback, and what is being studied to fix it.</p><div class="tags"><span class="tag t-article">Article</span><span class="tag lvl">intermediate</span></div></article>
-            <article class="item"><h3>Myoelectric prostheses: from muscle to movement</h3><p>Surface electrodes, pattern recognition and control of an artificial hand.</p><div class="tags"><span class="tag t-carousel">Carousel</span><span class="tag lvl">basic</span></div></article>
-            <article class="item"><h3>Exoskeletons for rehabilitation</h3><p>Actuators, sensors and control logic that assist movement without replacing it.</p><div class="tags"><span class="tag t-article">Article</span><span class="tag lvl">intermediate</span></div></article>
-            <article class="item"><h3>Soft robotics: robots that deform like tissue</h3><p>Soft materials and pneumatic actuation to work next to delicate structures.</p><div class="tags"><span class="tag t-explainer">Explainer</span><span class="tag lvl">intermediate</span></div></article>
+            <article class="item"><h3><a href="articles/why-the-brain-feels-no-pain.html">Why the brain can't feel pain</a></h3><p>Why surgeons can operate on the brain while the patient is awake, what still hurts in the head, and what we do not know.</p><div class="tags"><span class="tag t-explainer">Explainer</span></div></article>
+            <article class="item"><h3><a href="articles/neuralink-first-human-implants.html">Neuralink and the first human implants</a></h3><p>What the N1 implant is, how the PRIME trial works, and what has happened since January 2024.</p><div class="tags"><span class="tag t-article">Article</span></div></article>
           </div>
         </div>
       </div>
@@ -166,17 +65,15 @@ button:focus-visible,.scroller:focus-visible,.panel:focus-visible{outline:3px so
 
     <!-- 3. About -->
     <section class="panel about" id="about" aria-label="About" tabindex="0">
-      <div class="cols">
-        <div class="col">
-          <h2 class="gh c-lime">about</h2>
-          <p class="statement">Neurobotica collects content for people who study, or are getting closer to, <span class="hl c-peri">biorobotics</span> and <span class="hl c-lime">neuroengineering</span>. Each piece starts from a real problem and says how far the knowledge goes.</p>
-        </div>
-        <div class="col">
-          <h3 class="list-title">Where the two fields meet</h3>
-          <div class="list">
-            <article class="item"><h3>Decoding movement with machine learning</h3><p>From signal features to models: where machine learning helps neuroengineering and robotics together.</p><div class="tags"><span class="tag t-explainer">Explainer</span><span class="tag lvl">advanced</span></div></article>
-            <article class="item"><h3>A glossary to read a neuroengineering paper</h3><p>The terms that keep showing up in methods and results, one line each.</p><div class="tags"><span class="tag t-glossary">Glossary</span><span class="tag lvl">basic</span></div></article>
+      <div class="about-first">
+        <div class="cols">
+          <div class="col">
+            <h2 class="gh c-lime">about</h2>
+            <p class="statement">A self-taught project at the meeting point of <span class="hl c-peri">robotics</span> and <span class="hl c-lime">neuroengineering</span>, driven by curiosity.</p>
           </div>
+        </div>
+        <div class="about-hero">
+          <h2 class="mark" aria-label="Hi it's Sara"><span aria-hidden="true">hi it's </span><span aria-hidden="true">sara.<i class="sticker c-magenta">;)</i></span></h2>
         </div>
       </div>
     </section>
@@ -351,6 +248,19 @@ button:focus-visible,.scroller:focus-visible,.panel:focus-visible{outline:3px so
 
   var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
   ready.then(function () { build(); start(); });
+
+  /* ---------- About: cards appear while scrolling down ---------- */
+  var aboutPanel = document.getElementById('about');
+  var rev = [].slice.call(document.querySelectorAll('.reveal'));
+  if (rev.length && window.IntersectionObserver && !reduce) {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('hidden'); io.unobserve(e.target); } });
+    }, { root: aboutPanel, threshold: 0.2 });
+    rev.forEach(function (el, k) { el.style.transitionDelay = (k % 3) * 120 + 'ms'; el.classList.add('hidden'); io.observe(el); });
+  }
+
+  var start0 = { '#home': 0, '#content': 1, '#about': 2 }[location.hash];
+  if (start0) scroller.scrollTo({ left: start0 * scroller.clientWidth, behavior: 'auto' });
 
   sync();
 })();
